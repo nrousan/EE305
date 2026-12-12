@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c2340">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PID Step Lab">
+<meta name="description" content="Offline PID closed-loop step-response analysis with overshoot, peak time, settling time, offset and final value.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>PID Step Lab • Control Systems</title>
+<style>
+:root{--navy:#0c2340;--navy2:#193b60;--blue:#235aba;--ink:#142e4b;--muted:#5d7085;--line:#dce5ee;--page:#f3f6fa;--card:#fff;--green:#167b65;--amber:#a25c13;--red:#ac353a;--shadow:0 8px 35px rgba(20,49,82,.06)}
+*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;color:var(--ink);background:var(--page)}body{margin:0;min-height:100dvh}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #7eadf5;outline-offset:2px}.site-header{color:#fff;background:linear-gradient(115deg,#0b2240,#164a78);padding:max(22px,env(safe-area-inset-top)) 18px 25px}.head-inner{max-width:1070px;margin:auto;display:flex;align-items:center;gap:14px}.brand-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.13);display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);flex:none}.brand-icon svg{width:36px;height:36px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#afcde7;font-weight:700;margin-bottom:3px}.site-header h1{margin:0;font-size:clamp(23px,4vw,31px);font-weight:750;letter-spacing:-.04em}.site-header p{margin:6px 0 0;color:#c0d7ea;font-size:13px}.shell{max-width:1070px;margin:0 auto;padding:19px 15px max(28px,env(safe-area-inset-bottom))}.grid-layout{display:grid;grid-template-columns:minmax(290px,345px) minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--card);border:1px solid #e3ebf2;border-radius:17px;box-shadow:var(--shadow);padding:19px}.panel h2{font-size:18px;letter-spacing:-.025em;margin:0 0 7px}.description{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 17px}.section-heading{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#35536e;margin:18px 0 12px}.section-heading:first-child{margin-top:0}.field{margin:0 0 13px}.field label{display:block;font-size:13px;font-weight:650;margin:0 0 6px}.field input{width:100%;height:45px;border:1px solid #cddbe8;border-radius:10px;background:#fbfdff;padding:9px 12px;color:var(--ink);font-size:16px;min-width:0}.field input:focus{border-color:#3172c4}.helper{color:var(--muted);font-size:12px;line-height:1.55;margin:7px 0}.equation-example{background:#f0f5fb;padding:10px 11px;border-radius:10px;font-size:13px;line-height:1.5;color:#254965}.inputs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.inputs-3 .field input{text-align:center;padding-inline:2px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 0}.primary{background:#1f5bb5;color:#fff;border:1px solid #1f5bb5;border-radius:10px;padding:13px 17px;font-weight:750;min-height:46px;flex:1}.primary:active{background:#174a94}.secondary{background:#f6f9fe;color:#244d77;border:1px solid #d5e2f0;border-radius:10px;padding:11px 13px;font-weight:650;min-height:42px}.small-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.small-actions button{font-size:12px;flex:1}.error-message{margin:13px 0 0;padding:10px 12px;border-radius:10px;background:#fff1f0;border:1px solid #f1c9c5;color:#9c302c;font-size:13px;line-height:1.55;display:none}.error-message.visible{display:block}.right-col{display:grid;gap:16px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.status{font-size:12px;border-radius:99px;padding:5px 10px;background:#eef3f9;color:#4d6580;font-weight:650}.status.ok{background:#e6f4f0;color:#126a55}.status.bad{background:#fdecec;color:#a12c32}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0 0}.metric{background:#f7f9fc;border:1px solid #e7edf4;border-radius:12px;padding:13px 12px;min-height:88px;display:flex;flex-direction:column;justify-content:center}.metric .value{font-size:clamp(18px,2.4vw,25px);letter-spacing:-.04em;font-weight:760;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metric .name{margin:5px 0 0;color:#586d80;font-size:11px;font-weight:600;line-height:1.35}.metric .unit{font-size:13px;font-weight:550;color:#65788b;margin-left:2px}.metric .value.na{font-size:15px;letter-spacing:0;color:#8b5b34}.readout{margin-top:15px;color:#4d6980;font-size:12px;line-height:1.65}.readout strong{color:#153454}.graph-wrap{position:relative;margin-top:13px;border:1px solid #e4ebf2;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:12px;overflow:hidden}.graph-wrap canvas{display:block;width:100%;height:330px;touch-action:pan-y}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#62778e;margin-top:11px}.legend-key{display:inline-block;width:20px;height:3px;border-radius:3px;vertical-align:middle;margin-right:5px;transform:translateY(-2px)}.tooltip{display:none;position:absolute;right:11px;top:10px;background:#102c48;color:white;border-radius:8px;padding:8px 11px;font-variant-numeric:tabular-nums;font-size:12px;pointer-events:none;box-shadow:0 2px 12px #15385b2d;line-height:1.5}.tooltip.visible{display:block}.note{font-size:12px;line-height:1.6;color:#687d8f;margin:12px 0 0}.math-out{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.7;overflow-wrap:anywhere;background:#f7f9fc;border-radius:10px;padding:13px;color:#28435d}.quiet{color:#657e92}.notice{margin:0 0 16px;padding:10px 13px;color:#365975;border-radius:10px;border:1px solid #d8e6f4;background:#eef5fd;font-size:12px;line-height:1.55}.footnote{font-size:11px;color:#7a8b9b;margin:15px 3px 0;line-height:1.6}.install-note{font-size:12px;color:#4c6a84;margin:10px 0 0}.divider{height:1px;background:#e9eff5;margin:17px 0}button:disabled{opacity:.55;cursor:default}@media (max-width:790px){.grid-layout{grid-template-columns:1fr}.panel{padding:16px}.site-header{padding-bottom:21px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.graph-wrap canvas{height:305px}}@media (max-width:380px){.metrics{gap:7px}.metric{padding:11px 9px}.metric .value{font-size:20px}.brand-icon{width:45px;height:45px}.site-header h1{font-size:25px}}@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="head-inner"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M2 25 L9 25 L14 10 L20 32 L26 15 L31 20 L38 20" stroke="#c8e7ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="15" r="3" fill="#6bd6bb"/></svg></div><div><div class="eyebrow">Control systems toolkit</div><h1>PID Step Lab</h1><p>Design a PID controller · Explore closed-loop performance</p></div></div></header>
+<main class="shell"><div class="grid-layout">
+<section class="panel" aria-labelledby="setup-title">
+<h2 id="setup-title">System &amp; PID controller</h2><p class="description">Enter polynomial coefficients from highest power of <em>s</em> to constant. The app assumes continuous-time unity negative feedback.</p>
+<div class="section-heading">1 · Open-loop plant G(s)</div>
+<div class="field"><label for="numerator">Numerator coefficients</label><input id="numerator" type="text" value="1" spellcheck="false" inputmode="text" autocapitalize="off" autocomplete="off" aria-describedby="poly-hint"></div>
+<div class="field"><label for="denominator">Denominator coefficients</label><input id="denominator" type="text" value="1, 3, 2" spellcheck="false" inputmode="text" autocapitalize="off" autocomplete="off"></div>
+<div id="poly-hint" class="equation-example">Example: <strong>G(s) = 1 / (s² + 3s + 2)</strong><br>Numerator: <strong>1</strong> · Denominator: <strong>1, 3, 2</strong><br><span class="quiet">Use commas or spaces between coefficients, including zeros for missing powers.</span></div>
+<div class="section-heading">2 · PID gains</div>
+<div class="inputs-3"><div class="field"><label for="kp">K<sub>p</sub></label><input id="kp" type="number" step="any" value="8"></div><div class="field"><label for="ki">K<sub>i</sub></label><input id="ki" type="number" step="any" value="6"></div><div class="field"><label for="kd">K<sub>d</sub></label><input id="kd" type="number" step="any" value="2"></div></div>
+<p class="helper"><strong>C(s) = K<sub>p</sub> + K<sub>i</sub>/s + K<sub>d</sub>s</strong> (ideal PID, unfiltered derivative).</p>
+<div class="section-heading">3 · Simulation</div>
+<div class="field"><label for="duration">Time range (seconds) — optional</label><input id="duration" type="number" step="any" min="0.000001" placeholder="Automatic" value=""><p class="helper">Leave blank to select a duration based on the closed-loop dynamics.</p></div>
+<div class="actions"><button class="primary" id="run" type="button">Plot step response</button></div>
+<div class="small-actions"><button class="secondary" id="example" type="button">PID example</button><button class="secondary" id="p-only" type="button">P-only example</button><button class="secondary" id="reset" type="button">Reset graph</button></div>
+<div id="error" role="alert" class="error-message"></div>
+<div class="divider"></div><p class="install-note"><strong>On iPhone:</strong> Open the published website in Safari, tap Share, then choose <strong>Add to Home Screen</strong>. Once loaded and installed, it works offline.</p>
+</section>
+<div class="right-col">
+<section class="panel" aria-labelledby="performance-title"><div class="topline"><h2 id="performance-title">Step-response performance</h2><span class="status" id="status" role="status">Ready</span></div><p class="description">Measurements for a unit-step reference, r(t) = 1.</p>
+<div class="metrics">
+<div class="metric"><div class="value" id="overshoot">—</div><div class="name">Percent overshoot</div></div>
+<div class="metric"><div class="value" id="peak-time">—</div><div class="name">Peak time</div></div>
+<div class="metric"><div class="value" id="settling-time">—</div><div class="name">2% settling time</div></div>
+<div class="metric"><div class="value" id="offset">—</div><div class="name">Steady-state offset (1 − y<sub>∞</sub>)</div></div>
+<div class="metric"><div class="value" id="final-value">—</div><div class="name">Final output y<sub>∞</sub></div></div>
+<div class="metric"><div class="value" id="peak-value">—</div><div class="name">Peak output</div></div>
+</div>
+<div id="readout" class="readout">Enter your system and tap “Plot step response.”</div>
+</section>
+<section class="panel" aria-labelledby="plot-title"><div class="topline"><h2 id="plot-title">Unit-step response</h2><button id="save-chart" type="button" class="secondary" disabled>Save graph</button></div><div class="graph-wrap" id="graph-wrap"><canvas id="graph" aria-label="Closed-loop step response plot" role="img"></canvas><div class="tooltip" id="tooltip"></div></div><div class="chart-legend"><span><i class="legend-key" style="background:#2b69c2"></i>Response</span><span><i class="legend-key" style="background:#858d98"></i>Reference = 1</span><span><i class="legend-key" style="background:#219c86"></i>Final value</span><span><i class="legend-key" style="background:#d48f38"></i>±2% band</span></div><p class="note">Touch or drag across the graph to inspect time and output. The peak and settling time are marked when available.</p></section>
+<section class="panel" aria-labelledby="formula-title"><h2 id="formula-title">Closed-loop model</h2><p class="description">With unity negative feedback:</p><div class="math-out"><strong>T(s) = C(s)G(s) / [1 + C(s)G(s)]</strong><div id="formula" style="margin-top:9px">Run a simulation to view the resulting numerator and denominator.</div></div><p class="note">Overshoot is measured from the simulated output relative to the final value. Settling time is the last entry into ±2% of the final value, provided the response remains inside afterward. A monotonic response has no finite peak time. The ideal derivative is not filtered; actual hardware may require derivative filtering and actuator saturation.</p></section>
+</div></div><p class="footnote">PID Step Lab · Numeric estimates for continuous-time proper transfer functions, using ideal unity negative feedback. For unstable or marginally stable closed loops, a finite step-response settling time and steady-state value are not reported.</p></main>
+<script>
+'use strict';
+(function(){
+  const $ = id => document.getElementById(id);
+  const EPS = 1e-12;
+  let current = null, screen = null, saveUrl = null;
+  const MIN_SAMPLES = 2200;
+  const MAX_SAMPLES = 40000;
+
+  function trim(p) {
+    const q = p.slice();
+    const scale = Math.max(1, ...q.map(Math.abs));
+    while (q.length > 1 && Math.abs(q[0]) < scale * 1e-13) q.shift();
+    return q;
+  }
+  function parsePoly(str, label) {
+    const parts = str.trim().replace(/\[|\]/g,'').split(/[\s,;]+/).filter(Boolean);
+    if(!parts.length) throw Error('Enter the ' + label + ' polynomial coefficients.');
+    if(parts.length>10) throw Error('Limit each polynomial to degree 9 or lower for reliable mobile computation.');
+    const p = parts.map(x=>Number(x));
+    if(p.some(x=>!Number.isFinite(x))) throw Error('Invalid ' + label + ' coefficient. Separate numbers with commas or spaces.');
+    const q=trim(p);
+    if(q.every(x=>x===0)) throw Error('The ' + label + ' polynomial cannot be zero.');
+    return q;
+  }
+  function multiply(a,b){const r=Array(a.length+b.length-1).fill(0); for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j];return trim(r);}
+  function add(a,b){let n=Math.max(a.length,b.length),o=Array(n).fill(0);for(let i=0;i<a.length;i++)o[i+n-a.length]+=a[i];for(let i=0;i<b.length;i++)o[i+n-b.length]+=b[i];return trim(o);}
+  function polyText(a){ const n=a.length-1; let terms=[];a.forEach((v,i)=>{if(Math.abs(v) < 1e-11*Math.max(1,...a.map(Math.abs)))return;let power=n-i; let x=Math.abs(v); let coeff=(power>0 && Math.abs(x-1)<1e-11)?'':fmt(x,6);let s=coeff+(power===0?'':power===1?'s':'s^'+power);terms.push([Math.sign(v),s]);});if(!terms.length)return '0';return terms.map(([sign,s],i)=>(i===0?(sign<0?'-':''):(sign<0?' − ':' + '))+s).join('');}
+  function fmt(v,d=5){if(!Number.isFinite(v))return '—';if(Math.abs(v)<1e-11)return '0';const av=Math.abs(v);return (av>=1e6||av<1e-4)?v.toExponential(3):Number(v.toPrecision(d)).toString();}
+  function readGains(){const fields=['kp','ki','kd'].map(id=>$ (id).value.trim());if(fields.some(s=>s===''))throw Error('Enter all three PID gains (use 0 for an unused term).');const v=fields.map(Number);if(v.some(x=>!Number.isFinite(x)))throw Error('PID gains must be finite numbers.');return v;}
+  function buildModel(nPlant,dPlant,kp,ki,kd){
+    if(nPlant.length>dPlant.length)throw Error('The plant must be proper: numerator degree cannot exceed denominator degree.');
+    if(nPlant.length>9 || dPlant.length>9)throw Error('Maximum supported plant order is 8.');
+    if(kp===0&&ki===0&&kd===0)return{num:[0],den:[1],note:'Zero controller (output is identically zero)'};
+    const controllerNum = (ki!==0) ? [kd,kp,ki] : (kd!==0 ? [kd,kp] : [kp]);
+    const controllerDen = (ki!==0) ? [1,0] : [1];
+    const numerator = multiply(nPlant, trim(controllerNum));
+    const denominator = add(multiply(dPlant,controllerDen),numerator);
+    if(denominator.length<1 || denominator.every(x=>x===0))throw Error('The closed-loop characteristic polynomial is zero for these gains.');
+    if(numerator.length>denominator.length)throw Error('The closed-loop transfer function is improper.');
+    const scale=Math.max(1,...denominator.map(Math.abs));
+    if(!Number.isFinite(scale))throw Error('The polynomial coefficients are too large. Use smaller units or gains.');
+    return{num:numerator,den:denominator};
+  }
+  function normalizeDen(num,den){const a=trim(den), b=trim(num); const lead=a[0]; if(!Number.isFinite(lead)||Math.abs(lead)<1e-300)throw Error('Invalid characteristic-polynomial leading coefficient.');
+    return{num:b.map(x=>x/lead),den:a.map(x=>x/lead)};
+  }
+  function stableRouth(desc){
+    const n=desc.length-1;if(n===0)return true;
+    if(!desc.every(Number.isFinite)||desc[0] <=0)return false;
+    const v=desc.map(x=>x/desc[0]);
+    if(v.some(c=>c <=0))return false; // Strictly Hurwitz -> all coefficients strictly positive
+    let w=Math.ceil((n+1)/2),array=Array.from({length:n+1},()=>Array(w).fill(0));
+    for(let j=0;j<w;j++){array[0][j]=v[2*j]||0; array[1][j]=v[2*j+1]||0;}
+    for(let i=0;i<Math.min(2,n+1);i++){const max=Math.max(...array[i].map(Math.abs));if(max<=0)return false;array[i]=array[i].map(x=>x/max);}
+    for(let i=2;i<=n;i++){
+      let a=array[i-2][0],b=array[i-1][0];if(b<=0)return false;
+      for(let j=0;j<w-1;j++)array[i][j]=(b*array[i-2][j+1]-a*array[i-1][j+1])/b;
+      const max=Math.max(...array[i].map(Math.abs));if(max===0||!Number.isFinite(max)||array[i][0]<=0)return false;
+      array[i]=array[i].map(x=>x/max);
+    }
+    return array.every(row=>row[0]>0);
+  }
+  function shiftPoly(desc,a){ // polynomial p(s - a), Horner form (descending coefficients)
+    let v=[desc[0]];
+    for(let i=1;i<desc.length;i++){
+      const n=Array(v.length+1).fill(0);
+      v.forEach((c,j)=>{n[j]+=c;n[j+1]-=a*c;});
+      n[n.length-1]+=desc[i];v=n;
+    }
+    return v;
+  }
+  function decayMargin(den){
+    let n=den.length-1;if(n<=0)return 1;
+    let avg=den[1]/n;
+    if(!Number.isFinite(avg)||avg<=0)return 0;
+    let lo=0,hi=avg;
+    // Routh tests avoid computing complex poles; shifted polynomial becomes unstable at smallest -Re(pole)
+    for(let k=0;k<44;k++){let mid=(lo+hi)/2;if(stableRouth(shiftPoly(den,mid)))lo=mid;else hi=mid;}
+    return Math.max(1e-10,lo);
+  }
+  function eye(n){return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1:0));}
+  function matMul(a,b){const n=a.length,m=b[0].length,l=b.length,r=Array.from({length:n},()=>Array(m).fill(0));for(let i=0;i<n;i++)for(let k=0;k<l;k++){const x=a[i][k];if(x===0)continue;for(let j=0;j<m;j++)r[i][j]+=x*b[k][j];}return r;}
+  function matVec(a,b){const r=new Array(a.length);for(let i=0;i<a.length;i++){let s=0;for(let j=0;j<b.length;j++)s+=a[i][j]*b[j];r[i]=s;}return r;}
+  function dot(a,b){let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s;}
+  function matrixExp(a,t){
+    const n=a.length;if(n===0)return[];
+    const rowNorm=Math.max(...a.map(r=>r.reduce((x,y)=>x+Math.abs(y),0)))*Math.abs(t);
+    if(!Number.isFinite(rowNorm))throw Error('Numerical overflow: try rescaling the system coefficients.');
+    const halvings=Math.max(0,Math.ceil(Math.log2(Math.max(rowNorm,.1)/.5)));
+    if(halvings>60)throw Error('System time scales are too widely separated for this simulation. Rescale the model.');
+    const scale=t/Math.pow(2,halvings),m=a.map(row=>row.map(x=>x*scale));
+    let out=eye(n), term=eye(n);
+    for(let k=1;k<=48;k++){
+      term=matMul(term,m);
+      let max=0;
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++){term[i][j]/=k;out[i][j]+=term[i][j];max=Math.max(max,Math.abs(term[i][j]));}
+      if(max<1e-16)break;
+      if(k===48)throw Error('Matrix exponential did not converge. Please rescale system coefficients.');
+    }
+    for(let k=0;k<halvings;k++)out=matMul(out,out);
+    return out;
+  }
+  function makeStateSpace(num,den){
+    const n=den.length-1;
+    if(n===0){return{order:0,d:num[0]/den[0],yFinal:num[0]/den[0]};}
+    const bb=Array(n+1).fill(0),p=num.map(x=>x/den[0]),a=den.map(x=>x/den[0]);
+    for(let i=0;i<p.length;i++)bb[n+1-p.length+i]=p[i]; // ascending later
+    const d=bb[0];
+    const ar=a.slice(1).reverse(),br=bb.slice(1).reverse();
+    const C=br.map((x,i)=>x-d*ar[i]);
+    const A=Array.from({length:n},()=>Array(n).fill(0));
+    for(let i=0;i<n-1;i++)A[i][i+1]=1;
+    for(let i=0;i<n;i++)A[n-1][i]=-ar[i];
+    const xss=Array(n).fill(0);xss[0]=1/ar[0];
+    return{order:n,A,C,d,xss,yFinal:bb[n]/a[n]};
+  }
+  function simulateOnce(ss,den,T,N){
+    const n=ss.order;
+    if(n===0){const samples=Array.from({length:N+1},(_,i)=>({t:T*i/N,y:ss.d}));return{samples,fn:()=>ss.d};}
+    const dt=T/N, m=matrixExp(ss.A,dt), ssvec=ss.xss;
+    const samples=[],dx=ssvec.map(x=>-x);
+    for(let i=0;i<=N;i++){
+      const v=ssvec.map((x,j)=>x+dx[j]);
+      const y=ss.d+dot(ss.C,v);
+      if(!Number.isFinite(y))throw Error('Numerical overflow in the step response; check controller stability and model scaling.');
+      samples.push({t:i*dt,y});
+      if(i<N){let next=matVec(m,dx);for(let j=0;j<n;j++)dx[j]=next[j];}
+    }
+    const f=(t)=>{if(t<=0)return ss.d;if(t>=T && t<=T+1e-12)return samples[N].y;
+      const exp=matrixExp(ss.A,t), temp=matVec(exp,ssvec), x=ssvec.map((v,i)=>v-temp[i]);return ss.d+dot(ss.C,x);};
+    return{samples,fn:f};
+  }
+  function inBand(y,fin,band){return Math.abs(y-fin)<=band;}
+  function performance(sim,ss,T,manual){
+    const s=sim.samples,fin=ss.yFinal,init=s[0].y;
+    const zeroFinal=Math.abs(fin)<1e-10;
+    const band=zeroFinal?0:0.02*Math.abs(fin);
+    let lastOut=-1;for(let i=0;i<s.length;i++)if(!inBand(s[i].y,fin,band))lastOut=i;
+    let settled=lastOut<s.length-1 && (!zeroFinal || lastOut<0);
+    // Need late sample confirmation to avoid reporting a misleading settling time for short user-specified ranges
+    let settling=null;
+    if(settled){
+      if(lastOut<0)settling=0;
+      else{
+        let a=s[lastOut].t,b=s[lastOut+1].t,threshold=fin+(s[lastOut].y>fin?band:-band);
+        let fa=s[lastOut].y-threshold;
+        for(let j=0;j<25;j++){const m=(a+b)/2,fm=sim.fn(m)-threshold;if(fm*fa>0){a=m;fa=fm;}else b=m;}
+        settling=(a+b)/2;
+      }
+    }
+    // Peak detection: for final > 0 maximize y, for final < 0 minimize y.
+    let peakTime=null,peakValue=null,overshoot=null;
+    const sign=fin>=0?1:-1;
+    if(Math.abs(fin)>1e-10){
+      let maxIdx=0;for(let i=1;i<s.length;i++)if(sign*s[i].y>sign*s[maxIdx].y)maxIdx=i;
+      let yp=s[maxIdx].y,tp=s[maxIdx].t;
+      if(maxIdx>0 && maxIdx<s.length-1){
+        let l=s[maxIdx-1].t,r=s[maxIdx+1].t;
+        const gr=(Math.sqrt(5)-1)/2;
+        let x1=r-gr*(r-l),x2=l+gr*(r-l);
+        for(let k=0;k<27;k++){const f1=sign*sim.fn(x1),f2=sign*sim.fn(x2);if(f1<f2){l=x1;x1=x2;x2=l+gr*(r-l);}else{r=x2;x2=x1;x1=r-gr*(r-l);}}
+        const tt=(l+r)/2,yy=sim.fn(tt);
+        if(sign*yy>=sign*yp){yp=yy;tp=tt;}
+      }
+      let OS=Math.max(0,(sign*(yp-fin)/Math.abs(fin))*100);
+      if(OS>0.01){overshoot=OS;peakTime=tp;peakValue=yp;}
+      else {overshoot=0;peakTime=null;peakValue=null;}
+    }
+    return{overshoot,peakTime,settling,peakValue,offset:1-fin,final:fin,initial:init,band,T,settled,zeroFinal};
+  }
+  function chooseSamples(den,T){
+    // Conservative upper bound for pole magnitudes; improves fast-oscillation resolution
+    // when the slowest pole makes the total plotted interval long.
+    const n=den.length-1;if(n<1)return{count:MIN_SAMPLES,limited:false};
+    let rootBound=0;
+    for(let i=1;i<=n;i++)rootBound=Math.max(rootBound,Math.pow(Math.abs(den[i]/den[0]),1/i));
+    rootBound*=2;
+    const desired=Math.ceil((16*rootBound*T)/(2*Math.PI));
+    return{count:Math.max(MIN_SAMPLES,Math.min(MAX_SAMPLES,desired)),limited:desired>MAX_SAMPLES};
+  }
+  function simulateModel(model,duration){
+    const norm=normalizeDen(model.num,model.den);
+    if(norm.den.length>1 && !stableRouth(norm.den))return{stable:false,norm};
+    const ss=makeStateSpace(norm.num,norm.den);
+    if(!Number.isFinite(ss.yFinal))throw Error('No finite final output exists for this model.');
+    const alpha=norm.den.length===1?1:decayMargin(norm.den);
+    if(alpha<=1e-10)throw Error('The closed-loop response is too close to marginal stability to simulate reliably.');
+    const manual=duration!==null;
+    let T=manual?duration:(ss.order===0?8:Math.min(1e6,Math.max(1e-7,15/alpha)));
+    if(!(T>0)||!Number.isFinite(T))throw Error('Enter a positive finite time range.');
+    let sim,perf,limited=false;
+    for(let attempt=0;attempt<4;attempt++){
+      const res=chooseSamples(norm.den,T);limited=limited||res.limited;
+      sim=simulateOnce(ss,norm.den,T,res.count);
+      perf=performance(sim,ss,T,manual);
+      if(manual||perf.settled||ss.order===0)break;
+      T*=2;
+    }
+    return{stable:true,norm,ss,sim,perf,manual,limited};
+  }
+  function setMetric(id,text,unit='',bad=false){const el=$(id);el.textContent=text+(unit?' '+unit:'');el.classList.toggle('na',!!bad);}
+  function showError(message){const box=$('error');box.textContent=message;box.classList.add('visible');}
+  function clearError(){$('error').classList.remove('visible');$('error').textContent='';}
+  function setStatus(text,type=''){$('status').textContent=text;$('status').className='status '+type;}
+  function clearResults(){['overshoot','peak-time','settling-time','offset','final-value','peak-value'].forEach(x=>setMetric(x,'—'));$('readout').textContent='Enter your system and tap “Plot step response.”';$('formula').textContent='Run a simulation to view the resulting numerator and denominator.';current=null;$('save-chart').disabled=true;drawEmpty();}
+  function plot(){
+    clearError();let n,d,kp,ki,kd,duration;
+    try{
+      n=parsePoly($('numerator').value,'numerator');d=parsePoly($('denominator').value,'denominator');
+      [kp,ki,kd]=readGains();
+      const val=$('duration').value.trim(); duration=val===''?null:Number(val);
+      if(duration!==null && (!Number.isFinite(duration)||duration<=0))throw Error('Time range must be positive, or leave it blank for automatic selection.');
+      const model=buildModel(n,d,kp,ki,kd),result=simulateModel(model,duration);
+      $('formula').textContent='G(s) = ('+polyText(n)+') / ('+polyText(d)+')\nC(s) = '+fmt(kp)+' + '+fmt(ki)+'/s + '+fmt(kd)+'s\nT(s) = ('+polyText(result.norm.num)+') / ('+polyText(result.norm.den)+')';
+      $('formula').style.whiteSpace='pre-wrap';
+      if(!result.stable){setStatus('Not asymptotically stable','bad');['overshoot','peak-time','settling-time','offset','final-value','peak-value'].forEach(x=>setMetric(x,'N/A','',true));$('readout').innerHTML='<strong>The closed-loop system is unstable or marginally stable.</strong> Finite steady-state measurements are not defined. Try different PID gains.';current=null;$('save-chart').disabled=true;drawEmpty('Unstable / marginally stable closed loop');return;}
+      const p=result.perf;
+      setStatus('Stable closed loop','ok');
+      setMetric('overshoot',p.overshoot===null?'N/A':fmt(p.overshoot,6),p.overshoot===null?'':'%',p.overshoot===null);
+      setMetric('peak-time',p.peakTime===null?'No finite peak':fmt(p.peakTime,6),p.peakTime===null?'':'s',p.peakTime===null);
+      setMetric('settling-time',p.zeroFinal && p.settling===null?'Undefined':p.settling===null?'Not reached':fmt(p.settling,6),p.settling===null?'':'s',p.settling===null);
+      setMetric('offset',fmt(p.offset,7));setMetric('final-value',fmt(p.final,7));
+      setMetric('peak-value',p.peakValue===null?'No finite peak':fmt(p.peakValue,6),'',p.peakValue===null);
+      $('readout').innerHTML='<strong>Peak:</strong> '+(p.peakTime===null?'No finite overshoot peak':fmt(p.peakTime,6)+' s')+' &nbsp; · &nbsp; <strong>2% band:</strong> '+fmt(p.final-p.band)+' to '+fmt(p.final+p.band)+'<br><strong>Plot duration:</strong> '+fmt(p.T,6)+' s'+(p.settling===null?(p.zeroFinal?' &nbsp; · &nbsp; A 2% band relative to a zero final value is undefined.':' &nbsp; · &nbsp; Settling not verified in this window.'):'')+(result.limited?' &nbsp; · &nbsp; Resolution warning: fast dynamics may require more samples.':'')+'<br><strong>Output at t = 0⁺:</strong> '+fmt(p.initial,6)+' · <strong>Offset sign:</strong> reference minus final output.';
+      current=result;$('save-chart').disabled=false;renderGraph();
+    }catch(ex){showError(ex.message||String(ex));setStatus('Check inputs','bad');}
+  }
+  function canvasSetup(){let canvas=$('graph'),w=Math.max(250,Math.round(canvas.getBoundingClientRect().width)),h=Math.round(canvas.getBoundingClientRect().height||320),dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);let ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx,w,h};}
+  function line(ctx,x1,y1,x2,y2,color,width=1,dash=[]){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+  function niceStep(span,maxTicks){let raw=span/maxTicks,p=Math.pow(10,Math.floor(Math.log10(Math.max(1e-40,raw)))),f=raw/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p;}
+  function drawEmpty(message='Plot will appear here'){const {ctx,w,h}=canvasSetup();ctx.fillStyle='#f9fcff';ctx.fillRect(0,0,w,h);ctx.textAlign='center';ctx.fillStyle='#6e859b';ctx.font='14px -apple-system,BlinkMacSystemFont,sans-serif';ctx.fillText(message,w/2,h/2);screen=null;}
+  function renderGraph(){if(!current||!current.stable)return drawEmpty();const {ctx,w,h}=canvasSetup(),p=current.perf,s=current.sim.samples,T=p.T;
+    const L=w<390?49:55,R=14,TOP=18,BOT=44,x0=L,y0=TOP,gw=w-L-R,gh=h-TOP-BOT;
+    let ys=s.map(o=>o.y);ys.push(1,p.final,p.final-p.band,p.final+p.band);if(p.peakValue!==null)ys.push(p.peakValue);
+    let ymin=Math.min(...ys),ymax=Math.max(...ys);if(ymax-ymin<1e-9){ymin-=.5;ymax+=.5;}
+    const margin=(ymax-ymin)*.12;ymin-=margin;ymax+=margin;
+    const X=t=>x0+gw*t/T,Y=y=>y0+gh*(ymax-y)/(ymax-ymin);
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fcfdff';ctx.fillRect(x0,y0,gw,gh);
+    let yt=niceStep(ymax-ymin,5),first=Math.ceil(ymin/yt)*yt;
+    ctx.font='11px -apple-system,BlinkMacSystemFont,sans-serif';ctx.fillStyle='#60798e';ctx.textBaseline='middle';ctx.textAlign='right';
+    for(let v=first;v<=ymax+yt*.00001;v+=yt){const y=Y(v);line(ctx,x0,y,x0+gw,y,'#edf1f6');ctx.fillText(fmt(v,4),x0-7,y);}
+    const xt=niceStep(T,6);ctx.textBaseline='top';ctx.textAlign='center';for(let t=0;t<=T+xt*.001;t+=xt){const x=X(t);line(ctx,x,y0,x,y0+gh,'#eef2f6');ctx.fillText(fmt(t,4),x,y0+gh+8);}
+    ctx.fillStyle='#6b8295';ctx.fillText('Time (s)',x0+gw/2,h-15);
+    ctx.save();ctx.translate(13,y0+gh/2);ctx.rotate(-Math.PI/2);ctx.fillText('Output y(t)',0,0);ctx.restore();
+    line(ctx,x0,Y(1),x0+gw,Y(1),'#9ba5af',1.3,[5,4]);
+    line(ctx,x0,Y(p.final),x0+gw,Y(p.final),'#138c78',1.6,[8,4]);
+    line(ctx,x0,Y(p.final+p.band),x0+gw,Y(p.final+p.band),'#d39544',1,[3,4]);
+    line(ctx,x0,Y(p.final-p.band),x0+gw,Y(p.final-p.band),'#d39544',1,[3,4]);
+    ctx.beginPath();ctx.lineWidth=2.5;ctx.strokeStyle='#286ac2';ctx.lineJoin='round';for(let i=0;i<s.length;i++){const o=s[i],x=X(o.t),y=Y(o.y);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+    if(p.peakTime!==null){let x=X(p.peakTime),y=Y(p.peakValue);ctx.fillStyle='#d6653c';ctx.beginPath();ctx.arc(x,y,4.5,0,2*Math.PI);ctx.fill();line(ctx,x,y,x,y0+gh,'#d6653c',1,[4,4]);}
+    if(p.settling!==null){let x=X(p.settling);line(ctx,x,y0+gh,x,Y(p.final),'#238f79',1,[4,4]);}
+    line(ctx,x0,y0,x0,y0+gh,'#9babbb');line(ctx,x0,y0+gh,x0+gw,y0+gh,'#9babbb');
+    screen={X,Y,T,x0,y0,gw,gh};
+  }
+  function inspect(ev){if(!current||!screen)return;const canvas=$('graph'),r=canvas.getBoundingClientRect();let x=ev.clientX-r.left,t=Math.min(screen.T,Math.max(0,(x-screen.x0)/screen.gw*screen.T));
+    const s=current.sim.samples,pos=t/screen.T*(s.length-1),i=Math.min(s.length-2,Math.floor(pos)),f=pos-i;
+    const y=s[i].y*(1-f)+s[i+1].y*f;
+    const tooltip=$('tooltip');tooltip.innerHTML='t = '+fmt(t,6)+' s<br>y(t) = '+fmt(y,7);tooltip.classList.add('visible');
+  }
+  let resizeId=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(()=>current&&current.stable?renderGraph():drawEmpty());});
+  $('graph').addEventListener('pointerdown',inspect);$('graph').addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'||ev.buttons>0)inspect(ev);});$('graph').addEventListener('pointerleave',()=>{$('tooltip').classList.remove('visible');});
+  $('graph').addEventListener('touchmove',ev=>{if(ev.touches.length)inspect(ev.touches[0]);},{passive:true});
+  $('run').addEventListener('click',plot);
+  $('example').addEventListener('click',()=>{$('numerator').value='1';$('denominator').value='1, 3, 2';$('kp').value='8';$('ki').value='6';$('kd').value='2';$('duration').value='';plot();});
+  $('p-only').addEventListener('click',()=>{$('numerator').value='1';$('denominator').value='1, 2, 2';$('kp').value='5';$('ki').value='0';$('kd').value='0';$('duration').value='';plot();});
+  $('reset').addEventListener('click',()=>{clearError();setStatus('Ready');clearResults();$('tooltip').classList.remove('visible');});
+  $('save-chart').addEventListener('click',()=>{const a=document.createElement('a');a.download='PID-step-response.png';a.href=$('graph').toDataURL('image/png');a.click();});
+  ['numerator','denominator','kp','ki','kd','duration'].forEach(id=>$(id).addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();plot();}}));
+  drawEmpty();plot();
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
